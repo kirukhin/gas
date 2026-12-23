@@ -1,3 +1,4 @@
+
 import React from "react";
 
 const applications = [
@@ -6,6 +7,8 @@ const applications = [
     number: "01",
     title: "Выращивание форели",
     subtitle: "Холодноводное интенсивное рыбоводство",
+    image: "/assets/oxygen/fish1.png",
+    alt: "Выращивание форели в промышленном рыбоводческом хозяйстве",
     description:
       "Форелевые хозяйства часто используют проточные бассейны и установки замкнутого водоснабжения. При высокой плотности посадки и интенсивном кормлении необходимо поддерживать стабильный кислородный режим, учитывая температуру и расход воды.",
     engineering:
@@ -17,14 +20,14 @@ const applications = [
       "Концентрация O₂ на входе и выходе",
     ],
     equipment: "Проточные системы · УЗВ · Оксигенация",
-    prompt:
-      "Premium realistic industrial photography of a modern commercial rainbow trout farming facility, large clean rectangular and circular fish tanks with clear flowing water, visible trout swimming beneath the surface, stainless steel water distribution pipes and oxygenation equipment, cold clean water atmosphere, technically accurate aquaculture infrastructure, bright natural industrial lighting, sophisticated B2B engineering aesthetic, wide horizontal composition, no text, no logos",
   },
   {
     id: "sturgeon",
     number: "02",
     title: "Выращивание осетровых",
     subtitle: "Интенсивное выращивание и товарная аквакультура",
+    image: "/assets/oxygen/fish2.png",
+    alt: "Выращивание осетровых рыб в промышленной установке замкнутого водоснабжения",
     description:
       "Осетровых выращивают в бассейнах и УЗВ, где параметры среды можно контролировать на протяжении всего производственного цикла. По мере увеличения биомассы и интенсивности кормления возрастает нагрузка на систему водоподготовки и кислородоснабжения.",
     engineering:
@@ -36,14 +39,14 @@ const applications = [
       "Надёжность непрерывной подачи кислорода",
     ],
     equipment: "УЗВ · Генераторы PSA · Кислородные конусы",
-    prompt:
-      "High-end photorealistic industrial aquaculture photography of a modern sturgeon farming facility, large circular indoor fish tanks with several visible sturgeon swimming underwater, clean water treatment pipelines, stainless steel equipment, professional recirculating aquaculture system, realistic engineering details, neutral gray and steel blue palette, premium B2B industrial photography, wide horizontal composition, no text, no logos",
   },
   {
     id: "salmon",
     number: "03",
     title: "Выращивание лосося",
     subtitle: "Наземные и морские технологии",
+    image: "/assets/oxygen/fish3.png",
+    alt: "Выращивание лосося в современной промышленной аквакультуре",
     description:
       "Лососёвые хозяйства используют различные технологические схемы: от морских садков до наземных установок замкнутого водоснабжения. Требования к кислородному режиму определяются стадией выращивания, температурой, плотностью посадки и гидрологическими условиями.",
     engineering:
@@ -55,14 +58,14 @@ const applications = [
       "Водообмен и доступность резервного источника O₂",
     ],
     equipment: "УЗВ · Садковые системы · Мониторинг O₂",
-    prompt:
-      "Premium realistic industrial aquaculture photography of a modern salmon farming operation, large clean circular land-based fish tanks with visible salmon swimming, sophisticated water circulation pipes and oxygenation equipment, professional recirculating aquaculture facility, bright spacious industrial interior, highly realistic fish and engineering infrastructure, cool natural light, wide horizontal composition, no text, no logos",
   },
   {
     id: "carp",
     number: "04",
     title: "Выращивание карпа",
     subtitle: "Прудовые и интенсивные технологии",
+    image: "/assets/oxygen/fish4.png",
+    alt: "Промышленное прудовое хозяйство по выращиванию карпа",
     description:
       "Карпа выращивают в прудах, бассейнах и интенсивных установках. В традиционном прудовом хозяйстве кислородный режим во многом определяется естественными процессами в водоёме, а в интенсивных системах возрастает роль управляемой аэрации и дополнительной оксигенации.",
     engineering:
@@ -74,14 +77,14 @@ const applications = [
       "Органическая нагрузка и состояние водоёма",
     ],
     equipment: "Аэраторы · Системы мониторинга · Оксигенация",
-    prompt:
-      "Realistic premium photography of a commercial carp aquaculture farm, clean large fish farming pond with visible water aerators creating gentle surface circulation, green embankments, organized pond infrastructure, subtle fish visible near water surface, professional agricultural aquaculture operation, natural daylight, sophisticated B2B visual style, wide horizontal composition, no text, no logos",
   },
   {
     id: "tilapia",
     number: "05",
     title: "Выращивание тилапии",
     subtitle: "Тепловодное интенсивное рыбоводство",
+    image: "/assets/oxygen/fish5.png",
+    alt: "Выращивание тилапии в промышленной установке аквакультуры",
     description:
       "Тилапию выращивают в бассейнах, прудах и УЗВ. В интенсивных тепловодных системах высокая плотность посадки и регулярное кормление создают значительную нагрузку на водоподготовку. При этом повышение температуры воды влияет на доступность растворённого кислорода.",
     engineering:
@@ -93,14 +96,14 @@ const applications = [
       "Эффективность растворения и перемешивания воды",
     ],
     equipment: "УЗВ · Генераторы PSA · Инжекторы кислорода",
-    prompt:
-      "Photorealistic premium industrial photography of a modern warm-water tilapia farming facility, clean circular indoor aquaculture tanks filled with clear water, visible tilapia fish, organized pipes, water treatment equipment and oxygenation system, professional recirculating aquaculture infrastructure, bright neutral industrial lighting, realistic engineering photography, wide horizontal composition, no text, no logos",
   },
   {
     id: "catfish",
     number: "06",
     title: "Выращивание клариевого сома",
     subtitle: "Высокая плотность посадки в УЗВ",
+    image: "/assets/oxygen/fish6.png",
+    alt: "Выращивание клариевого сома в промышленной системе замкнутого водоснабжения",
     description:
       "Клариевого сома часто выращивают в интенсивных бассейновых системах и УЗВ. Способность рыбы использовать атмосферный воздух не отменяет необходимости контролировать качество воды и обеспечивать кислородом остальные элементы технологической системы.",
     engineering:
@@ -112,44 +115,8 @@ const applications = [
       "Режим циркуляции и очистки воды",
     ],
     equipment: "УЗВ · Биофильтры · Генераторы кислорода",
-    prompt:
-      "Premium realistic industrial photography of a commercial African catfish farming facility, large clean indoor rectangular aquaculture tanks with visible African catfish, professional recirculating aquaculture system, water treatment filters, circulation pipelines and oxygen supply equipment, technically credible modern fish farm, neutral gray and blue palette, wide horizontal composition, no text, no logos",
   },
 ];
-
-function ImagePlaceholder({ title }) {
-  return (
-    <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-gray-200 bg-gradient-to-br from-gray-100 to-gray-200">
-      <div className="absolute inset-0 flex flex-col items-center justify-center p-5 text-center">
-        <div className="mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-gray-300 bg-white/80">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            className="h-5 w-5 text-gray-400"
-            stroke="currentColor"
-            strokeWidth="1.4"
-          >
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <circle cx="8.5" cy="9" r="1.5" />
-            <path d="m21 15-5-5L5 20" />
-          </svg>
-        </div>
-
-        <span className="text-sm font-semibold text-gray-500">
-          {title}
-        </span>
-
-        <span className="mt-1 text-xs text-gray-400">
-          Заглушка изображения 16:10
-        </span>
-      </div>
-
-      <span className="absolute bottom-3 right-3 rounded-md border border-gray-200 bg-white/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-gray-400 backdrop-blur">
-        Image placeholder
-      </span>
-    </div>
-  );
-}
 
 function ApplicationCard({ item }) {
   return (
@@ -158,7 +125,14 @@ function ApplicationCard({ item }) {
       className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-lg"
     >
       <div className="p-4 pb-0">
-        <ImagePlaceholder title={item.title} />
+        <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
+          <img
+            src={item.image}
+            alt={item.alt}
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            loading="lazy"
+          />
+        </div>
       </div>
 
       <div className="flex flex-1 flex-col p-6 md:p-7">
@@ -314,12 +288,3 @@ export default function FishApplications() {
     </section>
   );
 }
-
-// Промпты для отдельной генерации изображений.
-export const fishApplicationImagePrompts = applications.map(
-  ({ id, title, prompt }) => ({
-    id,
-    title,
-    prompt,
-  })
-);

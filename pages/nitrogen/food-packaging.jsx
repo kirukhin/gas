@@ -1,4 +1,3 @@
-// pages/nitrogen/food-packaging.jsx
 
 import Head from "next/head";
 
@@ -6,7 +5,11 @@ import PageLayout from "../../components/PageLayout";
 import PageHero from "../../components/PageHero";
 import Breadcrumbs from "../../components/Breadcrumbs";
 
-import QuickNavigation from "../../components/foodPackaging/QuickNavigation";
+// Общая навигация по SEO-страницам
+import SectionContents from "../../components/common/SectionContents";
+import SectionNavigation from "../../components/common/SectionNavigation";
+
+// Компоненты страницы пищевой упаковки
 import Section from "../../components/foodPackaging/Section";
 
 import Intro from "../../components/foodPackaging/Intro";
@@ -20,11 +23,27 @@ import EquipmentSystem from "../../components/foodPackaging/EquipmentSystem";
 import GasSupplyComparison from "../../components/foodPackaging/GasSupplyComparison";
 import FoodPackagingFAQ from "../../components/foodPackaging/FoodPackagingFAQ";
 import EngineeringMistakes from "../../components/foodPackaging/EngineeringMistakes";
-
 import FoodPackagingCalculator from "../../components/foodPackaging/FoodPackagingCalculator";
 
+// Разделы страницы и их якоря
+const navigationItems = [
+  { id: "intro", title: "Введение" },
+  { id: "map", title: "Технология MAP" },
+  { id: "why-nitrogen", title: "Почему азот" },
+  { id: "products", title: "Применение" },
+  { id: "purity", title: "Чистота азота" },
+  { id: "workflow", title: "Проектирование" },
+  { id: "calculation", title: "Расчёт расхода" },
+  { id: "equipment", title: "Система" },
+  { id: "comparison", title: "Сравнение" },
+  { id: "mistakes", title: "Ошибки" },
+  { id: "faq", title: "FAQ" },
+  { id: "configurator", title: "Подбор оборудования" },
+];
+
 export default function FoodPackagingPage() {
-  const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://blitzgas.ru";
+  const SITE =
+    process.env.NEXT_PUBLIC_SITE_URL || "https://blitzgas.ru";
 
   const canonical = `${SITE}/nitrogen/food-packaging`;
 
@@ -98,6 +117,8 @@ export default function FoodPackagingPage() {
         />
 
         <meta property="og:type" content="article" />
+
+        <meta property="og:url" content={canonical} />
       </Head>
 
       <PageLayout
@@ -139,7 +160,14 @@ export default function FoodPackagingPage() {
           />
         }
       >
-        <QuickNavigation />
+        {/* Полное содержание страницы */}
+        <SectionContents items={navigationItems} />
+
+        {/* Компактная закреплённая навигация */}
+        <SectionNavigation
+          items={navigationItems}
+          topOffset={64}
+        />
 
         {/* Основы MAP и роль азота */}
         <Intro />
@@ -161,6 +189,7 @@ export default function FoodPackagingPage() {
         {/* Состав азотной станции */}
         <EquipmentSystem />
 
+        {/* Сравнение способов газоснабжения */}
         <Section
           id="comparison"
           title="Генератор азота, баллоны или жидкий азот"
@@ -169,6 +198,7 @@ export default function FoodPackagingPage() {
           <GasSupplyComparison />
         </Section>
 
+        {/* Типовые ошибки при проектировании */}
         <Section
           id="mistakes"
           title="Типовые ошибки при проектировании"
@@ -177,6 +207,7 @@ export default function FoodPackagingPage() {
           <EngineeringMistakes />
         </Section>
 
+        {/* Часто задаваемые вопросы */}
         <Section
           id="faq"
           title="Часто задаваемые вопросы"
@@ -185,6 +216,7 @@ export default function FoodPackagingPage() {
           <FoodPackagingFAQ />
         </Section>
 
+        {/* Калькулятор подбора оборудования */}
         <Section
           id="configurator"
           title="Рассчитайте расход азота для упаковочной линии"

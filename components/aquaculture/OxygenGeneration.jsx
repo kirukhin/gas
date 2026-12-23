@@ -17,19 +17,6 @@ const generatorModels = [
   { model: "O-75", p90: "75", p93: "—" },
 ];
 
-export const oxygenGenerationImagePrompt = `
-Premium realistic industrial engineering photograph for a B2B website.
-A modular industrial PSA oxygen generation station in a clean technical
-room: two vertical adsorption columns with blue-gray metal bodies,
-pneumatic valves and stainless steel piping, air preparation equipment,
-oxygen buffer receiver, compact control cabinet with a small display.
-Show a technically plausible arrangement of equipment connected by pipes.
-Neutral light industrial interior, soft daylight, restrained blue-gray
-palette with subtle red accents, high-end corporate product photography.
-Three-quarter view, no people, no logos, no readable text, no labels.
-Wide horizontal 16:9 composition, realistic scale and engineering details.
-`;
-
 export default function OxygenGeneration() {
   return (
     <section
@@ -82,15 +69,12 @@ export default function OxygenGeneration() {
           </div>
 
           <div className="oxygen-generation__visual">
-            {/* PLACEHOLDER IMAGE:
-                /assets/aquaculture/oxygen-generation-station.png */}
-            <div className="oxygen-generation__image-placeholder">
-              <span>Изображение кислородной станции КЦА</span>
-              <small>
-                Здесь разместить визуал генератора, ресивера и
-                компрессорно-фильтровального оборудования
-              </small>
-            </div>
+            <img
+              src="/assets/oxygen/ogen.png"
+              alt="Промышленная кислородная станция КЦА"
+              className="oxygen-generation__image"
+              loading="lazy"
+            />
           </div>
         </div>
 
@@ -215,10 +199,7 @@ export default function OxygenGeneration() {
           </div>
 
           <p className="oxygen-generation__table-note">
-            Прочерк означает, что значение производительности для данной
-            концентрации не указано в каталожных данных. Фактические
-            параметры установки и комплектацию необходимо уточнять
-            при конфигурировании проекта.
+            Данные представлены справочно. Фактические параметры установки и комплектация определяется при конфигурировании проекта.
           </p>
         </div>
 
@@ -250,15 +231,12 @@ export default function OxygenGeneration() {
           </div>
 
           <div className="oxygen-generation__system-visual">
-            {/* PLACEHOLDER IMAGE:
-                /assets/aquaculture/oxygen-supply-scheme.png */}
-            <div className="oxygen-generation__image-placeholder">
-              <span>Схема кислородоснабжения</span>
-              <small>
-                Компрессор → подготовка воздуха → генератор →
-                ресивер → система подачи → оксигенатор → вода
-              </small>
-            </div>
+            <img
+              src="/assets/oxygen/oxygen-supply-scheme.png"
+              alt="Технологическая схема системы кислородоснабжения рыбоводческого хозяйства"
+              className="oxygen-generation__scheme-image"
+              loading="lazy"
+            />
           </div>
         </div>
 
@@ -367,32 +345,27 @@ export default function OxygenGeneration() {
           margin-bottom: 76px;
         }
 
-        .oxygen-generation__image-placeholder {
-          display: flex;
-          min-height: 340px;
-          padding: 30px;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 12px;
-          border: 1px dashed #aebdc4;
+        .oxygen-generation__visual,
+        .oxygen-generation__system-visual {
+          overflow: hidden;
+          min-width: 0;
+          border: 1px solid #e1e8eb;
           border-radius: 16px;
-          background:
-            linear-gradient(135deg, rgba(228, 237, 240, 0.7), rgba(244, 247, 248, 0.9));
-          color: #52717e;
-          text-align: center;
+          background: #f2f6f7;
         }
 
-        .oxygen-generation__image-placeholder span {
-          font-size: 17px;
-          font-weight: 700;
+        .oxygen-generation__image {
+          display: block;
+          width: 100%;
+          height: 340px;
+          object-fit: cover;
         }
 
-        .oxygen-generation__image-placeholder small {
-          max-width: 360px;
-          color: #71838b;
-          font-size: 13px;
-          line-height: 1.5;
+        .oxygen-generation__scheme-image {
+          display: block;
+          width: 100%;
+          height: auto;
+          object-fit: contain;
         }
 
         .oxygen-generation__stages {
@@ -644,6 +617,10 @@ export default function OxygenGeneration() {
 
           .oxygen-generation__stage {
             min-height: auto;
+          }
+
+          .oxygen-generation__image {
+            height: 260px;
           }
 
           .oxygen-generation__purity {

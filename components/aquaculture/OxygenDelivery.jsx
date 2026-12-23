@@ -1,70 +1,6 @@
 
 import React from "react";
 
-export const oxygenDeliveryImagePrompts = {
-  sidestream: `
-Premium realistic industrial engineering photograph of a sidestream
-oxygenation system for a recirculating aquaculture facility.
-A stainless steel pressurized oxygenation vessel installed beside
-large blue water circulation pipes, with visible water inlet and outlet,
-oxygen gas connection, valves, pressure gauges and flow meters.
-Technically plausible industrial installation, clean fish farm utility room,
-soft neutral lighting, blue-gray palette with subtle red accents.
-Three-quarter view, no people, no logos, no readable text.
-Wide horizontal 16:9 composition.
-`,
-
-  venturi: `
-Premium realistic engineering photograph of an industrial Venturi oxygen
-injection assembly in an aquaculture water treatment pipeline.
-Show a stainless steel Venturi injector installed inline in a large
-blue water pipe, with a smaller oxygen supply tube, control valve,
-pressure gauge and realistic pipe fittings.
-Make the gas injection connection visually clear.
-Clean industrial RAS technical room, realistic proportions and materials,
-soft daylight, restrained blue-gray palette, subtle red accents.
-No people, no logos, no readable text. Wide horizontal 16:9.
-`,
-
-  diffusers: `
-Realistic premium photograph inside an industrial aquaculture tank.
-Show fine-bubble diffusers installed near the bottom, producing
-a visible but technically plausible stream of small bubbles.
-Clear water, subtle silhouettes of farmed fish, circular tank walls,
-industrial water pipes along the edge.
-Clean professional fish farming facility, natural neutral lighting,
-realistic underwater appearance, no decorative aquarium aesthetic.
-No people, no logos, no text. Wide horizontal 16:9.
-`,
-
-  uTube: `
-Technical realistic photograph of an industrial U-tube oxygenation
-system in a fish farm water treatment facility.
-Show a tall vertical water contact pipe with a deep downward and upward
-water flow path, oxygen gas injection connection, industrial valves,
-pressure gauges and large water pipes.
-Clearly communicate an extended water-gas contact path.
-Clean modern RAS utility area, stainless steel and blue-gray equipment,
-subtle red details, realistic engineering proportions.
-No people, no logos, no text. Wide horizontal 16:9.
-`,
-
-  scheme: `
-Clean premium B2B engineering infographic, horizontal 16:9.
-Show four distinct methods of oxygen transfer into aquaculture water:
-1) pressurized sidestream oxygenation vessel,
-2) Venturi injector in a water pipe,
-3) fine-bubble diffusers at the bottom of a fish tank,
-4) U-tube contactor.
-Use simplified realistic technical illustrations, consistent scale,
-blue water pipes, oxygen gas lines in a restrained red accent,
-light neutral background, clean technical diagram style.
-No decorative icons, no unnecessary labels, no logos.
-Leave sufficient clear space around each diagram for labels to be
-added in the website layout.
-`,
-};
-
 const deliveryMethods = [
   {
     id: "sidestream",
@@ -80,8 +16,8 @@ const deliveryMethods = [
     ],
     limitations:
       "Необходимо учитывать рабочее давление, расход воды, гидравлическое сопротивление и характеристики самого оксигенатора.",
-    image: "/assets/aquaculture/oxygen-delivery-sidestream.png",
-    imagePrompt: oxygenDeliveryImagePrompts.sidestream,
+    image: "/assets/oxygen/sidestream.png",
+    imageAlt: "Напорный оксигенатор в системе кислородоснабжения УЗВ",
   },
   {
     id: "venturi",
@@ -97,8 +33,8 @@ const deliveryMethods = [
     ],
     limitations:
       "Результат зависит от перепада давления, расхода воды, конструкции инжектора и времени контакта. Необходимость насосной мощности и фактическую эффективность следует проверять расчётом или испытаниями.",
-    image: "/assets/aquaculture/oxygen-delivery-venturi.png",
-    imagePrompt: oxygenDeliveryImagePrompts.venturi,
+    image: "/assets/oxygen/venturi.png",
+    imageAlt: "Инжектор Вентури для подачи кислорода в водяной трубопровод",
   },
   {
     id: "diffusers",
@@ -114,8 +50,8 @@ const deliveryMethods = [
     ],
     limitations:
       "Часть кислорода может выходить из воды нерастворённой. Эффективность зависит от глубины, размера пузырьков, гидродинамики и конструкции диффузоров.",
-    image: "/assets/aquaculture/oxygen-delivery-diffusers.png",
-    imagePrompt: oxygenDeliveryImagePrompts.diffusers,
+    image: "/assets/oxygen/diffusers.png",
+    imageAlt: "Мелкопузырчатые диффузоры в рыбоводческой ёмкости",
   },
   {
     id: "utube",
@@ -131,41 +67,70 @@ const deliveryMethods = [
     ],
     limitations:
       "Требуются место для монтажа, расчёт гидравлического режима и согласование с насосной системой. Эффективность зависит от геометрии и рабочих параметров аппарата.",
-    image: "/assets/aquaculture/oxygen-delivery-utube.png",
-    imagePrompt: oxygenDeliveryImagePrompts.uTube,
+    image: "/assets/oxygen/utube.png",
+    imageAlt: "U-образный контактный аппарат для насыщения воды кислородом",
   },
 ];
 
 function DeliveryMethodCard({ method }) {
   return (
-    <article className="oxygen-delivery__method" id={`delivery-${method.id}`}>
-      <div className="oxygen-delivery__method-image">
-        {/* PLACEHOLDER IMAGE: replace with method.image */}
-        <div className="oxygen-delivery__image-placeholder">
-          <span>{method.title}</span>
-          <small>Иллюстрация технологии</small>
+    <article
+      id={`delivery-${method.id}`}
+      className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-6 lg:gap-9 items-center rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-sm transition-shadow duration-200 hover:shadow-md even:lg:grid-cols-[1.15fr_0.85fr]"
+    >
+      {/* Иллюстрация */}
+      <div className="min-w-0 lg:order-none even:lg:order-2">
+        <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
+          <img
+            src={method.image}
+            alt={method.imageAlt}
+            className="block aspect-[16/10] w-full object-cover transition-transform duration-300 hover:scale-[1.02]"
+            loading="lazy"
+          />
         </div>
       </div>
 
-      <div className="oxygen-delivery__method-content">
-        <span className="oxygen-delivery__method-number">
+      {/* Описание технологии */}
+      <div className="min-w-0">
+        <span className="mb-3 block text-sm font-bold tracking-widest text-slate-400">
           {method.number}
         </span>
 
-        <h3>{method.title}</h3>
-        <p className="oxygen-delivery__subtitle">{method.subtitle}</p>
-        <p>{method.description}</p>
+        <h3 className="mb-2 text-xl font-bold leading-tight tracking-tight text-slate-900 sm:text-2xl">
+          {method.title}
+        </h3>
 
-        <h4>Особенности применения</h4>
-        <ul>
+        <p className="mb-4 text-sm font-semibold leading-relaxed text-slate-500">
+          {method.subtitle}
+        </p>
+
+        <p className="mb-5 text-sm leading-7 text-slate-600">
+          {method.description}
+        </p>
+
+        <h4 className="mb-3 text-sm font-bold text-slate-800">
+          Особенности применения
+        </h4>
+
+        <ul className="mb-5 grid gap-2.5">
           {method.advantages.map((advantage) => (
-            <li key={advantage}>{advantage}</li>
+            <li
+              key={advantage}
+              className="relative pl-6 text-sm leading-relaxed text-slate-600 before:absolute before:left-1 before:top-[9px] before:h-2 before:w-2 before:rounded-full before:bg-slate-400"
+            >
+              {advantage}
+            </li>
           ))}
         </ul>
 
-        <div className="oxygen-delivery__limitation">
-          <strong>Что важно учесть</strong>
-          <p>{method.limitations}</p>
+        <div className="rounded-xl bg-slate-50 p-4 sm:p-5">
+          <strong className="mb-2 block text-sm font-bold text-slate-800">
+            Что важно учесть
+          </strong>
+
+          <p className="mb-0 text-sm leading-relaxed text-slate-600">
+            {method.limitations}
+          </p>
         </div>
       </div>
     </article>
@@ -347,8 +312,6 @@ export default function OxygenDelivery() {
           </div>
 
           <div className="oxygen-delivery__monitoring-visual">
-            {/* PLACEHOLDER IMAGE:
-                /assets/aquaculture/dissolved-oxygen-monitoring.png */}
             <div className="oxygen-delivery__image-placeholder">
               <span>Контроль растворённого кислорода</span>
               <small>
@@ -368,14 +331,13 @@ export default function OxygenDelivery() {
             </p>
           </div>
 
-          <div className="oxygen-delivery__scheme-placeholder">
-            {/* PLACEHOLDER IMAGE:
-                /assets/aquaculture/oxygen-delivery-scheme.png */}
-            <span>Схема интеграции кислородной станции в УЗВ</span>
-            <small>
-              Генератор → ресивер → кислородная магистраль →
-              оксигенатор → подача насыщенной воды в рыбоводные ёмкости
-            </small>
+          <div className="oxygen-delivery__scheme-visual">
+            <img
+              src="/assets/oxygen/scheme.png"
+              alt="Схема способов передачи кислорода воде в рыбоводческой системе"
+              className="oxygen-delivery__scheme-image"
+              loading="lazy"
+            />
           </div>
         </div>
 
@@ -719,31 +681,18 @@ export default function OxygenDelivery() {
           margin-bottom: 22px;
         }
 
-        .oxygen-delivery__scheme-placeholder {
-          display: flex;
-          min-height: 300px;
-          padding: 30px;
-          flex-direction: column;
-          align-items: center;
-          justify-content: center;
-          gap: 12px;
-          border: 1px dashed #aebdc4;
+        .oxygen-delivery__scheme-visual {
+          overflow: hidden;
+          border: 1px solid #e1e8eb;
           border-radius: 16px;
           background: #f4f7f8;
-          color: #52717e;
-          text-align: center;
         }
 
-        .oxygen-delivery__scheme-placeholder span {
-          font-size: 18px;
-          font-weight: 700;
-        }
-
-        .oxygen-delivery__scheme-placeholder small {
-          max-width: 600px;
-          color: #71838b;
-          font-size: 13px;
-          line-height: 1.6;
+        .oxygen-delivery__scheme-image {
+          display: block;
+          width: 100%;
+          height: auto;
+          object-fit: contain;
         }
 
         .oxygen-delivery__warning {
@@ -870,11 +819,6 @@ export default function OxygenDelivery() {
 
           .oxygen-delivery__factor {
             min-height: auto;
-          }
-
-          .oxygen-delivery__scheme-placeholder {
-            min-height: 220px;
-            padding: 22px 16px;
           }
 
           .oxygen-delivery__cta {

@@ -1,3 +1,4 @@
+
 import React from "react";
 
 const oxygenSources = [
@@ -53,39 +54,6 @@ const calculationSteps = [
       "Учесть пиковую нагрузку, эффективность растворения кислорода и требуемый резерв. Только после этого определять производительность газовой станции.",
   },
 ];
-
-function ImagePlaceholder({ label, description }) {
-  return (
-    <div className="relative flex min-h-[250px] overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-gray-100 to-gray-200 md:min-h-[320px]">
-      <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-gray-300 bg-white/80">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            className="h-7 w-7 text-gray-400"
-            stroke="currentColor"
-            strokeWidth="1.4"
-          >
-            <path d="M3 12h3l2-6 4 12 2-6h7" />
-            <path d="M4 4h16v16H4z" opacity=".25" />
-          </svg>
-        </div>
-
-        <span className="text-sm font-semibold text-gray-500">
-          {label}
-        </span>
-
-        <span className="mt-2 max-w-sm text-xs leading-relaxed text-gray-400">
-          {description}
-        </span>
-      </div>
-
-      <span className="absolute bottom-4 right-4 rounded-md border border-gray-200 bg-white/80 px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-gray-400 backdrop-blur">
-        Image placeholder
-      </span>
-    </div>
-  );
-}
 
 function SourceCard({ item }) {
   return (
@@ -330,14 +298,14 @@ export default function OxygenConsumption() {
         {/* Кормовая нагрузка */}
         <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="lg:col-span-5">
-            <ImagePlaceholder
-              label="Кормление и биологическая нагрузка"
-              description="Заглушка для изображения: кормление рыбы в бассейне УЗВ, технологическая среда и оборудование водоподготовки"
-            />
-
-            <p className="mt-3 text-xs leading-relaxed text-gray-400">
-              Визуал: кормление рыбы в интенсивной системе выращивания.
-            </p>
+            <div className="relative min-h-[250px] overflow-hidden rounded-2xl border border-gray-200 bg-gray-100 md:min-h-[320px]">
+              <img
+                src="/assets/oxygen/ocons.png"
+                alt="Автоматизированное кормление рыбы в системе УЗВ"
+                className="absolute inset-0 h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
           </div>
 
           <div className="lg:col-span-7">
@@ -605,7 +573,3 @@ export default function OxygenConsumption() {
     </section>
   );
 }
-
-// Промпт для отдельной генерации главной иллюстрации раздела.
-export const oxygenConsumptionImagePrompt =
-  "Premium photorealistic industrial aquaculture photography, close-up view of automated fish feeding in a modern recirculating aquaculture system, fish actively feeding at the water surface inside a large clean circular tank, subtle visible water movement, professional stainless steel feeding equipment and water treatment infrastructure in the background, technically credible commercial fish farm, natural cool lighting, sophisticated B2B engineering aesthetic, neutral gray and steel blue palette, wide horizontal composition, no text, no logos";

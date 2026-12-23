@@ -1,3 +1,4 @@
+
 import React from "react";
 
 const saturationData = [
@@ -55,41 +56,6 @@ const measurementPoints = [
       "Контроль эффективности передачи кислорода воде и выявление возможного перенасыщения.",
   },
 ];
-
-function ImagePlaceholder() {
-  return (
-    <div className="relative flex min-h-[260px] md:min-h-[340px] overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-gray-100 to-gray-200">
-      <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
-        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full border border-gray-300 bg-white/80">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            className="h-7 w-7 text-gray-400"
-            stroke="currentColor"
-            strokeWidth="1.4"
-          >
-            <path d="M12 3v3M12 18v3M3 12h3m12 0h3" />
-            <circle cx="12" cy="12" r="7" />
-            <path d="M12 8v4l3 2" />
-          </svg>
-        </div>
-
-        <span className="text-sm font-semibold text-gray-500">
-          Растворение кислорода в воде
-        </span>
-
-        <span className="mt-2 max-w-sm text-xs leading-relaxed text-gray-400">
-          Заглушка для инженерной иллюстрации: подача кислорода,
-          образование пузырьков и распределение газа в водной среде
-        </span>
-      </div>
-
-      <span className="absolute bottom-4 right-4 rounded-md border border-gray-200 bg-white/80 px-3 py-1.5 text-[10px] font-medium uppercase tracking-wider text-gray-400 backdrop-blur">
-        Oxygen dissolution
-      </span>
-    </div>
-  );
-}
 
 function SaturationTable() {
   return (
@@ -400,12 +366,16 @@ export default function OxygenRequirements() {
         {/* Измерение и контроль */}
         <div className="mt-20 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <ImagePlaceholder />
+            <div className="relative min-h-[260px] md:min-h-[340px] h-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-100">
+              <img
+                src="/assets/oxygen/oreq.png"
+                alt="Контроль растворённого кислорода в рыбоводческой системе"
+                className="absolute inset-0 h-full w-full object-cover"
+                loading="lazy"
+              />
+            </div>
 
-            <p className="mt-3 text-xs leading-relaxed text-gray-400">
-              Иллюстрация: контроль растворённого кислорода датчиками
-              в различных точках рыбоводческой системы.
-            </p>
+
           </div>
 
           <div className="lg:col-span-7">
@@ -512,7 +482,3 @@ export default function OxygenRequirements() {
     </section>
   );
 }
-
-// Промпт для генерации главной иллюстрации раздела.
-export const oxygenRequirementsImagePrompt =
-  "Premium realistic technical engineering visualization of oxygen dissolving into water in an industrial aquaculture facility, transparent cutaway section of a fish farming tank with water, fine oxygen bubbles rising from a submerged diffuser or oxygenation cone, clear visible water circulation, fish swimming naturally in the background, scientifically plausible gas transfer process, clean modern RAS facility, subtle stainless steel pipes and sensors, neutral light gray and cool blue palette, sophisticated B2B industrial aesthetic, photorealistic, wide horizontal composition, no text, no logos";

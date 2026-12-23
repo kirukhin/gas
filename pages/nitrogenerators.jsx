@@ -1,5 +1,6 @@
 
 import Head from "next/head";
+import Link from "next/link";
 import data from "../components/data.js";
 import Breadcrumbs from "../components/Breadcrumbs";
 import { useState } from "react";
@@ -17,10 +18,16 @@ export default function Nitrogenerators() {
     { name: "Азотные генераторы", href: "/nitrogenerators" },
   ];
 
-  const models = Object.values(generators);
+  // Сохраняем ключ модели, чтобы сформировать ссылку
+  const models = Object.entries(generators).map(([key, model]) => ({
+    ...model,
+    slug: key.toLowerCase(),
+  }));
+
   const purities = ["99%", "99.5%", "99.9%", "99.99%", "99.999%"];
 
-  const [activePurity, setActivePurity] = useState("99.9%");
+  // По умолчанию показываем минимальную чистоту
+  const [activePurity, setActivePurity] = useState("99%");
 
   const listSchema = {
     "@context": "https://schema.org",
@@ -58,7 +65,10 @@ export default function Nitrogenerators() {
     ],
   };
 
-  const formatPrice = (price) => price.toLocaleString("ru-RU") + " ₽";
+  const formatPrice = (price) => {
+    if (typeof price !== "number") return "—";
+    return price.toLocaleString("ru-RU") + " ₽";
+  };
 
   return (
     <>
@@ -70,7 +80,7 @@ export default function Nitrogenerators() {
 
         <meta
           name="description"
-          content="Промышленные азотные генераторы PSA. Производительность до 200 Nm³/ч. Таблицы чистоты азота, расход воздуха, цена и комплектация установок."
+          content="Промышленные азотные генераторы PSA. Производительность до 1000 Nm³/ч. Таблицы чистоты азота, расход воздуха, цена и комплектация установок."
         />
 
         <link rel="canonical" href={canonical} />
@@ -134,10 +144,11 @@ export default function Nitrogenerators() {
                 type="button"
                 onClick={() => setActivePurity(p)}
                 aria-pressed={activePurity === p}
-                className={`rounded-md px-4 py-2 text-sm font-medium transition ${activePurity === p
-                    ? "bg-blue-600 text-white"
+                className={`rounded-md px-4 py-2 text-sm font-medium transition ${
+                  activePurity === p
+                    ? "bg-red-600 text-white"
                     : "bg-slate-100 text-slate-700 hover:bg-slate-200"
-                  }`}
+                }`}
               >
                 {p}
               </button>
@@ -150,7 +161,9 @@ export default function Nitrogenerators() {
               <thead className="bg-slate-100 !text-slate-700">
                 <tr>
                   <th className="px-4 py-3 text-left">Модель</th>
-                  <th className="px-4 py-3 text-left">Производительность</th>
+                  <th className="px-4 py-3 text-left">
+                    Производительность
+                  </th>
                   <th className="px-4 py-3 text-left">Чистота</th>
                   <th className="px-4 py-3 text-left">Расход воздуха</th>
                   <th className="px-4 py-3 text-left">Цена</th>
@@ -163,23 +176,60 @@ export default function Nitrogenerators() {
                     (p) => p.purity === activePurity
                   );
 
-                  if (!point) return null;
+                  const modelUrl = `/nitrogenerators/${m.slug}`;
 
                   return (
                     <tr
                       key={m.id}
                       className="border-t border-slate-200 transition hover:bg-slate-50"
                     >
-                      <td className="px-4 py-3 font-semibold text-slate-900">
-                        {m.model}
+                      <td className="p-0 font-semibold">
+                        <Link
+                          href={modelUrl}
+                          className="block h-full min-h-[52px] px-4 py-3 text-red-600 transition hover:text-red-700"
+                        >
+                          {m.model}
+                        </Link>
                       </td>
-                      <td className="px-4 py-3">
-                      {point.productFlowNm3h} Nm³/ч
+
+                      <td className="p-0">
+                        <Link
+                          href={modelUrl}
+                          className="block h-full min-h-[52px] px-4 py-3"
+                        >
+                          {point
+                            ? `${point.productFlowNm3h} Nm³/ч`
+                            : "—"}
+                        </Link>
                       </td>
-                      <td className="px-4 py-3">{point.purity}</td>
-                      <td className="px-4 py-3">{point.airConsumptionNm3min} м³/мин</td>
-                      <td className="px-4 py-3 font-semibold text-slate-900">
-                        {formatPrice(m.price)}
+
+                      <td className="p-0">
+                        <Link
+                          href={modelUrl}
+                          className="block h-full min-h-[52px] px-4 py-3"
+                        >
+                          {point?.purity || "—"}
+                        </Link>
+                      </td>
+
+                      <td className="p-0">
+                        <Link
+                          href={modelUrl}
+                          className="block h-full min-h-[52px] px-4 py-3"
+                        >
+                          {point
+                            ? `${point.airConsumptionNm3min} м³/мин`
+                            : "—"}
+                        </Link>
+                      </td>
+
+                      <td className="p-0 font-semibold text-slate-900">
+                        <Link
+                          href={modelUrl}
+                          className="block h-full min-h-[52px] px-4 py-3"
+                        >
+                          {formatPrice(m.price)}
+                        </Link>
                       </td>
                     </tr>
                   );

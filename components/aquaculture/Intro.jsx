@@ -1,3 +1,4 @@
+
 import React from "react";
 
 export default function Intro() {
@@ -40,36 +41,18 @@ export default function Intro() {
         {/* Основной визуальный блок */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
 
-          {/* Заглушка изображения */}
+          {/* Основное изображение */}
           <div className="lg:col-span-7">
-            <div className="relative flex min-h-[320px] md:min-h-[440px] h-full overflow-hidden rounded-2xl bg-gray-100 border border-gray-200">
-              <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center">
-                <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white border border-gray-200">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    className="h-7 w-7 text-gray-400"
-                    stroke="currentColor"
-                    strokeWidth="1.4"
-                  >
-                    <path d="M3 12s3.2-5 9-5 9 5 9 5-3.2 5-9 5-9-5-9-5Z" />
-                    <circle cx="12" cy="12" r="2.5" />
-                    <path d="M2 4h4M18 20h4" />
-                  </svg>
-                </div>
-
-                <span className="text-sm font-semibold text-gray-500">
-                  Место для главной иллюстрации
-                </span>
-
-                <span className="mt-2 max-w-sm text-xs leading-relaxed text-gray-400">
-                  Интенсивное рыбоводческое хозяйство с бассейнами,
-                  технологическими трубопроводами и системой подачи кислорода
-                </span>
-              </div>
+            <div className="relative min-h-[320px] md:min-h-[440px] h-full overflow-hidden rounded-2xl bg-gray-100 border border-gray-200">
+              <img
+                src="/assets/oxygen/intro.png"
+                alt="Интенсивное рыбоводческое хозяйство с бассейнами и системой подачи кислорода"
+                className="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
 
               <div className="absolute bottom-5 left-5 rounded-lg bg-white/80 px-3 py-2 text-[11px] font-medium tracking-wide text-gray-500 backdrop-blur">
-                AQUACULTURE · OXYGEN SUPPLY
+                Аквакультура · Обеспечение кислородом
               </div>
             </div>
           </div>
