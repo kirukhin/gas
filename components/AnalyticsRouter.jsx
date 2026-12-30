@@ -1,70 +1,96 @@
+
 import { useEffect } from "react";
 import { useRouter } from "next/router";
+
+const YM_ID = 103957835;
+const GA_ID = "G-72KHXSLFN1";
 
 export default function AnalyticsRouter() {
   const router = useRouter();
 
   useEffect(() => {
-    let ymReady = false;
-    let gaReady = false;
+    window.__blitzgasTrackingState =
+      window.__blitzgasTrackingState || {
+        lastPath: null,
+        lastLocation: null,
+      };
 
-    // универсальная отправка
     const sendHit = (url) => {
-      if (typeof window === "undefined") return;
+      if (!window.__blitzgasAnalyticsEnabled) return;
 
-      // Yandex
-      if (window.ym) {
+      const state = window.__blitzgasTrackingState;
+
+      const pageUrl = new URL(
+        url || window.location.href,
+        window.location.origin
+      );
+
+      const pagePath =
+        pageUrl.pathname + pageUrl.search + pageUrl.hash;
+
+      if (pagePath === state.lastPath) return;
+
+      const currentLocation = pageUrl.href;
+      const referer =
+        state.lastLocation || document.referrer;
+
+      state.lastPath = pagePath;
+      state.lastLocation = currentLocation;
+
+      if (typeof window.ym === "function") {
         try {
-          window.ym(103957835, "hit", url, {
-            referer: document.referrer,
+          window.ym(YM_ID, "hit", pagePath, {
+            referer,
+            title: document.title,
           });
-        } catch (e) {
-          console.error("YM hit error:", e);
+        } catch (error) {
+          console.error("Yandex Metrika hit error:", error);
         }
       }
 
-      // Google Analytics
-      if (window.gtag) {
+      if (typeof window.gtag === "function") {
         try {
           window.gtag("event", "page_view", {
-            page_path: url,
-            page_location: window.location.href,
+            page_path: pagePath,
+            page_location: currentLocation,
             page_title: document.title,
+            page_referrer: referer,
           });
-        } catch (e) {
-          console.error("GA hit error:", e);
+        } catch (error) {
+          console.error("Google Analytics hit error:", error);
         }
       }
     };
 
-    const tryInit = () => {
-      // ждём хотя бы один сервис (или оба — можно поменять условие)
-      if (!ymReady && !gaReady) return;
-
-      // первый хит
-      sendHit(window.location.pathname + window.location.search);
-
-      // SPA переходы
-      router.events.on("routeChangeComplete", sendHit);
+    const handleRouteChange = (url) => {
+      sendHit(url);
     };
 
-    const onYM = () => {
-      ymReady = true;
-      tryInit();
+    const handleAnalyticsReady = () => {
+      sendHit(window.location.href);
     };
 
-    const onGA = () => {
-      gaReady = true;
-      tryInit();
-    };
+    router.events.on("routeChangeComplete", handleRouteChange);
 
-    window.addEventListener("ym-loaded", onYM);
-    window.addEventListener("ga-loaded", onGA);
+    window.addEventListener(
+      "blitzgas-analytics-ready",
+      handleAnalyticsReady
+    );
+
+    if (window.__blitzgasAnalyticsEnabled) {
+      sendHit(window.location.href);
+    }
 
     return () => {
-      window.removeEventListener("ym-loaded", onYM);
-      window.removeEventListener("ga-loaded", onGA);
-      router.events.off("routeChangeComplete", sendHit);
+      router.events.off(
+        "routeChangeComplete",
+        handleRouteChange
+      );
+
+      window.removeEventListener(
+        "blitzgas-analytics-ready",
+        handleAnalyticsReady
+      );
     };
   }, [router.events]);
 
